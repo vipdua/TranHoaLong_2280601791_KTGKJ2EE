@@ -56,12 +56,21 @@
                             <td th:text="${course.lecturer}"></td>
                             <td><img th:src="@{${course.image}}" alt="Course Image" class="img-fluid" style="width: 100px;"></td>
                             <td>
+                                <a th:href="@{/admin/read/{id}(id=${course.id})}"
+                                   class="btn btn-info btn-sm">
+                                    View
+                                </a>
+
                                 <!-- Nút "Chỉnh sửa" -->
                                 <a th:href="@{/admin/update/{id}(id=${course.id})}" class="btn btn-warning btn-sm">Chỉnh sửa</a>
 
                                 <!-- Nút "Xóa" -->
                                 <form th:action="@{/admin/delete/{id}(id=${course.id})}" method="post" style="display:inline;">
-                                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Bạn có chắc chắn muốn xóa học phần này không?');">
+                                        Xóa
+                                    </button>
                                 </form>
                             </td>
                         </tr>
